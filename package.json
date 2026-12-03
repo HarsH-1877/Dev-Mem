@@ -1,6 +1,6 @@
 {
   "name": "dev-memo",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Shared, verified development state for AI coding agents — preserves decisions, failed approaches, and discoveries across sessions and agent switches",
   "license": "MIT",
   "type": "module",
@@ -18,13 +18,17 @@
     "./consistency": "./dist/core/consistency/index.js",
     "./mcp": "./dist/core/mcp/server.js",
     "./sync": "./dist/core/sync/index.js",
-    "./bootstrap": "./dist/core/bootstrap/index.js"
+    "./bootstrap": "./dist/core/bootstrap/index.js",
+    "./telemetry": "./dist/core/telemetry/index.js",
+    "./view": "./dist/core/view/index.js",
+    "./pr-context": "./dist/core/ci/pr-context.js"
   },
   "files": [
     "dist/cli",
     "dist/core",
     "dist/adapters",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "keywords": [
@@ -46,6 +50,10 @@
     "type": "git",
     "url": "git+https://github.com/HarsH-1877/Dev-Mem.git"
   },
+  "homepage": "https://github.com/HarsH-1877/Dev-Mem#readme",
+  "bugs": {
+    "url": "https://github.com/HarsH-1877/Dev-Mem/issues"
+  },
   "engines": {
     "node": ">=22"
   },
@@ -53,6 +61,7 @@
     "build": "tsc",
     "typecheck": "tsc -p tsconfig.typecheck.json",
     "ci:check": "node scripts/ci-check.mjs",
+    "prepublishOnly": "npm run build && npm run typecheck && npm run ci:check",
     "test": "vitest run",
     "test:watch": "vitest",
     "eval": "npm run build && node dist/eval/run-eval.js",

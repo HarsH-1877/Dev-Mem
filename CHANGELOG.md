@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1 — 2026-12-03
+
+### Fixed
+- **npm Packaging & Manifest Polish (`package.json`)**: Added `"prepublishOnly": "npm run build && npm run typecheck && npm run ci:check"`, exposed subpath exports (`./telemetry`, `./view`, `./pr-context`), included `CHANGELOG.md` in the published tarball, and added `homepage` and `bugs` metadata.
+- **README npm Link Compatibility (`README.md`)**: Updated the `dev-mem-spec.md` link to an absolute GitHub URL so it resolves cleanly on npmjs.com, and documented `.dev-mem/MEMORY.md` alongside `.dev-mem/shared.jsonl` in the Git team-sharing section.
+- **Banner Fallback (`cli/banner.ts`)**: Updated the unreadable-`package.json` fallback version string from `"0.2.1"` to `"unknown"`.
+
 ## 1.1.0 — 2026-11-28
 
 ### Added

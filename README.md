@@ -519,7 +519,7 @@ Each item includes confidence and recency so the agent can weight trust appropri
 
 **No automatic repair of corrupted local state.** If `.dev-mem/graph.sqlite` or `.dev-mem/events.jsonl` becomes corrupted (e.g. due to a crash mid-write or a full disk), Dev-Mem logs the failure and no-ops rather than attempting repair. To recover: delete the `.dev-mem/` directory and run `npx dev-memo install` again. You will lose accumulated graph state. There is no automatic backup.
 
-**Team sharing via Git.** Dev-Mem keeps machine-specific SQLite files and event logs local (`.dev-mem/*` is gitignored), but allows team memory synchronization through `.dev-mem/shared.jsonl` (which is explicitly un-ignored). Teams share verified and active architectural decisions, conventions, and constraints by running `dev-memo sync` and committing `.dev-mem/shared.jsonl` to version control. Teammates receive updates automatically on their next agent `SessionStart`.
+**Team sharing via Git.** Dev-Mem keeps machine-specific SQLite files and event logs local (`.dev-mem/*` is gitignored), but allows team memory synchronization through `.dev-mem/shared.jsonl` and human-readable `.dev-mem/MEMORY.md` (both explicitly un-ignored). Teams share verified and active architectural decisions, conventions, and constraints by running `dev-memo sync` and committing `.dev-mem/shared.jsonl` and `.dev-mem/MEMORY.md` to version control. Teammates receive updates automatically on their next agent `SessionStart`.
 
 
 
@@ -531,7 +531,7 @@ Dev-Mem records deterministic events (git state, file touches, tool call logs) w
 
 The one-LLM-call-per-session design is deliberate: extraction is the only place an LLM is called. Capture, retrieval, and regression checks are all deterministic code with no API calls.
 
-For the full design — node types, edge types, lifecycle states, evidence schema, scoring weights, retrieval budget formula, and evaluation results — see [`dev-mem-spec.md`](./dev-mem-spec.md) at the repo root.
+For the full design — node types, edge types, lifecycle states, evidence schema, scoring weights, retrieval budget formula, and evaluation results — see [`dev-mem-spec.md`](https://github.com/HarsH-1877/Dev-Mem/blob/main/dev-mem-spec.md) on GitHub.
 
 ---
 

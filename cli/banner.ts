@@ -26,7 +26,7 @@ function resolveVersion(): string {
   } catch {
     // fallback
   }
-  return "0.2.1";
+  return "unknown";
 }
 
 export interface BannerOptions {

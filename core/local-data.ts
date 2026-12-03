@@ -62,7 +62,7 @@ export function resolveStorageRoot(projectRoot: string): string {
 export function isLinkedWorktree(projectRoot: string): boolean {
   try {
     const storageRoot = resolveStorageRoot(projectRoot);
-    return realpathSync(storageRoot) !== realpathSync(resolve(projectRoot));
+    return realpathSync.native(storageRoot) !== realpathSync.native(resolve(projectRoot));
   } catch {
     return resolveStorageRoot(projectRoot) !== resolve(projectRoot);
   }

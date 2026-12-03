@@ -8,7 +8,7 @@ import { GraphStore } from "./graph/index.js";
 import * as localData from "./local-data.js";
 
 function initRepoWithWorktree(): { base: string; mainDir: string; wtDir: string } {
-  const base = mkdtempSync(join(tmpdir(), "dm-wt-"));
+  const base = realpathSync.native(mkdtempSync(join(tmpdir(), "dm-wt-")));
   const mainDir = join(base, "main");
   const wtDir = join(base, "wt-feat");
   execFileSync("git", ["init", "-b", "main", mainDir], { stdio: "ignore" });
@@ -45,7 +45,7 @@ describe("Worktree-shared storage resolution (v0.9)", () => {
 
     const resolveRoot = (localData as any).resolveStorageRoot as ((p: string) => string) | undefined;
     expect(typeof resolveRoot).toBe("function");
-    expect(realpathSync(resolveRoot!(wtDir))).toBe(realpathSync(mainDir));
+    expect(realpathSync.native(resolveRoot!(wtDir))).toBe(realpathSync.native(mainDir));
 
     // Write node from linked worktree
     const wtStore = new GraphStore({ projectRoot: wtDir });
@@ -85,6 +85,6 @@ describe("Worktree-shared storage resolution (v0.9)", () => {
     process.env.DEV_MEM_ISOLATE_WORKTREE = "1";
 
     const resolveRoot = (localData as any).resolveStorageRoot as (p: string) => string;
-    expect(realpathSync(resolveRoot(wtDir))).toBe(realpathSync(wtDir));
+    expect(realpathSync.native(resolveRoot(wtDir))).toBe(realpathSync.native(wtDir));
   });
 });

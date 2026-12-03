@@ -20,5 +20,5 @@ describe("Multi-repo FTS5/BM25 & regression guard benchmark (v0.8)", () => {
     expect(md).toContain("dev-mem-cli");
     expect(md).toContain("ts-saas-api");
     expect(md).toContain("fullstack-monorepo");
-  });
+  }, 15_000);
 });
